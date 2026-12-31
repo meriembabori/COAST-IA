@@ -1,5 +1,6 @@
 import json,csv,unittest
 from pathlib import Path
+from unittest.mock import patch
 from fastapi.testclient import TestClient
 from backend.main import app
 ROOT=Path(__file__).resolve().parents[1]
@@ -17,7 +18,7 @@ class TestCoast(unittest.TestCase):
         self.assertEqual(sum(v['N_eau']+v['N_terre'] for v in d['validation']),399)
         self.assertEqual(sum(v['Matrice'][0][0]+v['Matrice'][1][1] for v in d['validation']),398)
     def test_api(self):
-        with TestClient(app) as c:
+        with patch("backend.accounts.user_from_request", return_value={"id":"test-sig","role":"sig"}), TestClient(app) as c:
             self.assertEqual(c.get('/api/health').status_code,200)
             self.assertFalse(c.get('/api/status').json()['ready'])
             self.assertEqual(c.post('/api/jobs',json={'period':'2000-2026','method':'Random Forest'}).status_code,503)

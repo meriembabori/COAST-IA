@@ -4,7 +4,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from typing import Literal
 from fastapi import FastAPI, HTTPException, Response, Request as HTTPRequest
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -32,7 +32,8 @@ def engine_status():
 
 @app.get('/api/status')
 def status(http:HTTPRequest):
-    actor=accounts.require(http)
+    actor=getattr(http.state,'user',None)
+    if not actor:return {'ready':False,'message':'Connectez-vous ou créez un compte pour effectuer de nouveaux calculs.', 'hosted':True}
     if actor['role']=='user':return {'ready':False,'message':'Calcul cloud réservé aux SIGistes et administrateurs. Archives disponibles.', 'hosted':True}
     return engine_status()
 
@@ -224,7 +225,9 @@ def export_map(period:str,fmt:Literal['png','pdf'],http:HTTPRequest,job_id:str|N
 
 DIST=Path(__file__).resolve().parents[1]/'dist'
 @app.get('/')
-def landing():return FileResponse(DIST/'accueil.html')
+def landing():return FileResponse(DIST/'index.html')
+@app.get('/accueil.html')
+def old_landing():return RedirectResponse('/',303)
 @app.get('/app')
 def workspace(http:HTTPRequest):
     accounts.require(http)

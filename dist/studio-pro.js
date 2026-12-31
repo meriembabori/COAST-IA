@@ -56,20 +56,44 @@
    el('studioLogout').onclick=async()=>{try{await api('auth/logout',{method:'POST'});location.replace('/')}catch(e){el('studioProfileMessage').textContent=e.message}};
    el('studioPasswordForm').onsubmit=async e=>{e.preventDefault();try{await api('auth/password',{method:'POST',body:JSON.stringify({current_password:el('studioOldPassword').value,new_password:el('studioNewPassword').value})});el('studioProfileMessage').textContent='Mot de passe modifié.'}catch(e){el('studioProfileMessage').textContent=e.message}finally{e.target.reset()}};
  }
- async function loadProfile(adminSide,profileButton){
+ let loginMode='login';
+ function createAuth(){
+   const dialog=make('dialog','studio-admin-dialog');dialog.id='studioAuth';
+   dialog.innerHTML='<div class="studio-dialog-head"><h2 id="studioAuthTitle">Connexion</h2><button type="button" id="studioAuthClose" aria-label="Fermer">×</button></div><p id="studioAuthReason"></p><form id="studioAuthForm"><label id="studioAuthNameWrap" hidden>Nom complet<input id="studioAuthName" autocomplete="name" minlength="2" maxlength="80"></label><label>Adresse e-mail<input id="studioAuthEmail" type="email" autocomplete="email" maxlength="254" required></label><label>Mot de passe<input id="studioAuthPassword" type="password" autocomplete="current-password" required maxlength="128"></label><p id="studioAuthError" class="admin-error" role="status"></p><div class="studio-admin-actions"><button type="submit" id="studioAuthSubmit" class="primary">Se connecter</button><button type="button" id="studioAuthSwitch" class="secondary">Créer un compte</button></div></form>';
+   document.body.append(dialog);
+   el('studioAuthClose').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{el('studioAuthPassword').value=''});
+   el('studioAuthSwitch').onclick=()=>openAuth(loginMode==='login'?'register':'login');
+   el('studioAuthForm').onsubmit=async e=>{e.preventDefault();const submit=el('studioAuthSubmit');submit.disabled=true;el('studioAuthError').textContent='';try{const body={email:el('studioAuthEmail').value,password:el('studioAuthPassword').value};if(loginMode==='register')body.name=el('studioAuthName').value;await api('auth/'+loginMode,{method:'POST',body:JSON.stringify(body)});location.replace('/')}catch(err){el('studioAuthError').textContent=err.message}finally{submit.disabled=false;el('studioAuthPassword').value=''}};
+ }
+ function openAuth(mode='login',reason=''){
+   loginMode=mode;const reg=mode==='register';
+   el('studioAuthTitle').textContent=reg?'Créer mon compte':'Se connecter';
+   el('studioAuthReason').textContent=reason||(reg?'Créez un compte Utilisateur. Le rôle SIGiste peut ensuite être attribué par l’administrateur.':'Connectez-vous avec votre compte COAST-IA. Pour recalculer dans GEE, le rôle SIGiste ou Administrateur est nécessaire.');
+   el('studioAuthNameWrap').hidden=!reg;el('studioAuthName').required=reg;
+   el('studioAuthPassword').autocomplete=reg?'new-password':'current-password';el('studioAuthPassword').minLength=reg?12:1;el('studioAuthPassword').value='';
+   el('studioAuthSubmit').textContent=reg?'Créer mon compte':'Se connecter';el('studioAuthSwitch').textContent=reg?'Déjà inscrit ? Se connecter':'Créer un compte';el('studioAuthError').textContent='';
+   if(!el('studioAuth').open)el('studioAuth').showModal();
+ }
+ function requireCloud(){
+   if(!currentUser){openAuth('login','Pour effectuer ce calcul, connectez-vous ou créez un compte. Les résultats archivés restent consultables sans connexion.');return false}
+   if(currentUser.role==='user'){el('studioProfileMessage').textContent='Les nouveaux calculs sont réservés aux SIGistes. Contactez l’administrateur pour obtenir ce rôle.';if(!el('studioProfile').open)el('studioProfile').showModal();return false}
+   return true;
+ }
+ async function loadProfile(adminSide,profileButton,registerSide){
    try{
-     const data=await api('auth/me');currentUser=data.user;if(!currentUser){location.replace('/');return}
+     const response=await api('auth/me');currentUser=response.user;
+     if(!currentUser){
+       profileButton.querySelector('.studio-avatar').textContent='V';profileButton.querySelector('.studio-profile-label').textContent='Se connecter';
+       document.body.dataset.accountRole='visitor';registerSide.hidden=false;
+       if(el('runHint'))el('runHint').textContent='Archives en accès libre. Connectez-vous pour demander un nouveau calcul.';
+       return;
+     }
      const role=roleNames[currentUser.role]||'Utilisateur';profileButton.querySelector('.studio-avatar').textContent=currentUser.name.trim().slice(0,2).toUpperCase();profileButton.querySelector('.studio-profile-label').textContent=currentUser.name+' · '+role;
      el('studioProfileName').textContent=currentUser.name;el('studioProfileEmail').textContent=currentUser.email;el('studioProfileRole').textContent='Profil : '+role;
-     adminSide.hidden=currentUser.role!=='admin';
+     adminSide.hidden=currentUser.role!=='admin';registerSide.hidden=true;
      document.body.dataset.accountRole=currentUser.role;
-     if(currentUser.role==='user'){
-       const restrict=()=>{for(const id of ['liveRun','s2run','idxYearRun','idxAllRun']){const b=el(id);if(b){b.disabled=true;b.title='Réservé aux SIGistes et administrateurs.'}}};
-       restrict();new MutationObserver(restrict).observe(document.body,{attributes:true,attributeFilter:['data-active-tab']});
-       if(el('runHint'))el('runHint').textContent='Profil Utilisateur : consultation des archives. Pour lancer un calcul GEE, demandez le rôle SIGiste.';
-       const note=make('p','studio-role-note','Profil Utilisateur · Consultation des archives. Les calculs cloud sont réservés aux SIGistes.');document.querySelector('main').prepend(note);
-     }
-   }catch(e){profileButton.querySelector('.studio-profile-label').textContent='Mon compte';el('studioProfileMessage').textContent=e.message}
+     if(currentUser.role==='user'&&el('runHint'))el('runHint').textContent='Profil Utilisateur : consultation des archives. Pour lancer un calcul GEE, demandez le rôle SIGiste.';
+   }catch(e){profileButton.querySelector('.studio-profile-label').textContent='Se connecter';registerSide.hidden=false;document.body.dataset.accountRole='visitor';el('studioAuthError').textContent=e.message}
  }
  function install(){
    if(document.body.classList.contains('studio-ready'))return;
@@ -83,10 +107,19 @@
    }
    rail.append(nav);
    const adminSide=make('button','studio-navitem','');adminSide.type='button';adminSide.append(make('i','','⚙'),make('span','','Administration'));adminSide.hidden=true;adminSide.onclick=openAdmin;rail.append(adminSide);
+   const registerSide=make('button','studio-navitem studio-register');registerSide.type='button';registerSide.hidden=true;registerSide.append(make('i','','＋'),make('span','','Créer un compte'));registerSide.onclick=()=>openAuth('register');rail.append(registerSide);
    const foot=make('div','studio-rail-footer');foot.innerHTML='<strong>Observatoire du littoral</strong>Maroc · Saïdia / Moulouya<br>Science géospatiale &amp; IA';rail.append(foot);
    document.body.prepend(rail);
-   const adminBtn=make('button','studio-admin-trigger');adminBtn.type='button';adminBtn.title='Mon compte';adminBtn.append(make('span','studio-avatar','•'),make('span','studio-profile-label','Mon compte'));adminBtn.onclick=()=>el('studioProfile').showModal();header.append(adminBtn);
-   createAdmin();createProfile();loadProfile(adminSide,adminBtn);
+   const adminBtn=make('button','studio-admin-trigger');adminBtn.type='button';adminBtn.title='Mon compte';adminBtn.append(make('span','studio-avatar','•'),make('span','studio-profile-label','Mon compte'));adminBtn.onclick=()=>currentUser?el('studioProfile').showModal():openAuth('login');header.append(adminBtn);
+   createAdmin();createProfile();createAuth();loadProfile(adminSide,adminBtn,registerSide);
+   // Only a calculation or user-selected action opens the authentication prompt.
+   const oldConnect=window.openConnect;
+   if(typeof oldConnect==='function')window.openConnect=function(...args){if(requireCloud())return oldConnect.apply(this,args)};
+   const cloudButtons=new Set(['liveRun','s2run','idxYearRun','idxAllRun','connect','testConnect']);
+   document.addEventListener('click',event=>{
+     const control=event.target.closest('button');if(!control)return;
+     if(cloudButtons.has(control.id)&&!requireCloud()){event.preventDefault();event.stopImmediatePropagation()}
+   },true);
    const updateNav=()=>{const active=document.body.dataset.activeTab;for(const b of nav.querySelectorAll('button')){const same=b.dataset.studioTab===active;b.classList.toggle('on',same);b.setAttribute('aria-current',same?'page':'false')}};
    new MutationObserver(updateNav).observe(document.body,{attributes:true,attributeFilter:['data-active-tab']}); updateNav();
    const details=el('indexSelect')?.closest('details');if(details)details.open=true;

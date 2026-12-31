@@ -1,4 +1,4 @@
-"""Role-based access: public landing, authenticated archive, SIG cloud and admin."""
+"""Role-based access: public archived dashboard, authenticated accounts, SIG cloud and admin."""
 import os, threading, time
 from collections import deque
 from starlette.responses import JSONResponse, RedirectResponse
@@ -8,7 +8,12 @@ from . import sharedstore, accounts
 ONLINE=os.getenv("COAST_ONLINE")=="1" or sharedstore.ENABLED
 _lock=threading.Lock();_buckets={}
 _LIMITS={"jobs":(16,3600),"layers":(64,3600),"tiles":(1600,600),"maps":(80,3600),"reports":(24,3600)}
-PUBLIC={"/","/accueil.html","/accounts.css","/accounts.js","/assets/coast-logo.png","/assets/panorama-coast.png","/api/health","/api/auth/me","/api/auth/login","/api/auth/register","/api/auth/logout"}
+PUBLIC={"/","/index.html","/api/status","/accueil.html","/accounts.css","/accounts.js","/assets/coast-logo.png","/assets/panorama-coast.png","/api/health","/api/auth/me","/api/auth/login","/api/auth/register","/api/auth/logout"}
+
+# Published results only; never expose private training assets or arbitrary static files.
+PUBLIC.update('/maps/Carte_'+period+'.'+fmt for period in ('2000-2010','2010-2018','2018-2026','2000-2026') for fmt in ('png','pdf'))
+PUBLIC.add('/maps/Atlas_COAST_IA.pdf')
+PUBLIC.update('/data/'+name for name in ('bilans.csv','cartes.geojson','resultats.json','secteurs.csv','transects.json','validation.csv'))
 
 def category(method,path):
     if method=="POST" and path in ("/api/jobs","/api/sentinel/jobs"):return "jobs"
@@ -46,7 +51,7 @@ def install(app):
         if method in ("POST","PUT","PATCH","DELETE") and (request.headers.get("sec-fetch-site")=="cross-site" or (origin and origin.rstrip("/")!=expected.rstrip("/"))):
             return JSONResponse({"detail":"Origine de requête non autorisée."},403)
         request.state.user=None
-        if path not in PUBLIC or path=="/api/auth/me":
+        if path not in PUBLIC or path in ("/api/auth/me","/api/status"):
             try:request.state.user=await run_in_threadpool(accounts.user_from_request,request)
             except Exception:return JSONResponse({"detail":"Stockage des comptes indisponible."},503)
         if path not in PUBLIC:
@@ -63,6 +68,6 @@ def install(app):
         response.headers["X-Content-Type-Options"]="nosniff"
         response.headers["Referrer-Policy"]="strict-origin-when-cross-origin"
         response.headers["X-Frame-Options"]="DENY"
-        if path not in PUBLIC or path in ("/","/accueil.html") or path.startswith("/api/auth/"):
+        if path not in PUBLIC or path in ("/","/index.html","/accueil.html","/api/status") or path.startswith("/api/auth/"):
             response.headers["Cache-Control"]="private, no-store"
         return response
