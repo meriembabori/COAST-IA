@@ -8,3 +8,9 @@ __pycache__/
 *service-account*.json
 *private-key*.json
 *.pem
+
+# Comptes locaux, secrets et configuration de déploiement
+*.sqlite3
+*.sqlite3-*
+.vercel/
+project-id-*.json
