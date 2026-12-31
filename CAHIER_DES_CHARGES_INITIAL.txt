@@ -1,0 +1,762 @@
+# **COAST-IA GLOBAL**
+
+## **Plan directeur complet de la plateforme WebSIG intelligente de surveillance du littoral mondial**
+
+Je te propose de transformer ton application actuelle en une plateforme professionnelle de géomatique, combinant **SIG, télédétection, intelligence artificielle, analyse spatio-temporelle, gestion des risques et visualisation 3D**.
+
+COAST-IA Global ne serait plus uniquement une application de suivi du littoral de Saïdia, mais un véritable observatoire permettant d'étudier n'importe quelle zone côtière du monde, dans les limites des données disponibles.
+
+# **1. Structure générale de l'application**
+
+# **COAST-IA GLOBAL**
+
+Intelligence géospatiale au service des littoraux
+
+Exploration mondiale
+
+Tableau de bord
+
+Télédétection
+
+Intelligence artificielle
+
+Topographie et MNT
+
+Visualisation 3D
+
+Dynamique côtière
+
+Statistiques
+
+Risques côtiers
+
+Gestion des couches
+
+Utilisateurs
+
+Administration
+
+Base géospatiale
+
+Earth Engine
+
+Backend sécurisé
+
+# **2. Design de la page d'accueil**
+
+La page d'accueil doit s'ouvrir directement sur une interface cartographique professionnelle et non sur une simple page de présentation.
+
+[Monitoraggio Linea di Costa con Dati Satellitari Copernicus | Coste360.it](https://images.openai.com/static-rsc-4/GuFUp2xsIvU8kjkQgtWmuWsAb3uv2OvyzN8j_8PaFwnhy7csh76OhZyfXUQP_Io0kkTJHEv0ro2KXITtCKEKZWq2QBehVY4XCd_Wn24AZ8n2rP6PkHXTtVgMMJI8ECawW5JjDRqUppie47QyyYblBnOedJAHxFpwKoxtszet7cU?purpose=inline)
+
+**Mode clair**
+
+Bleu océan, blanc, turquoise, panneaux translucides et ombres légères.
+
+[Exurbia Geospatial — Enterprise Satellite Intelligence](https://images.openai.com/static-rsc-4/Je8hIR6fLYc2pZAAr9uPT56LOJHCirosa6xU1E3BSNgDfpr2QalYqJbexjw4cdxwnG8IiB_CsxkPvet7gbAm2MAAjUcOxm5zHzYMfHModz8WS0PyfzMxcVXjW-j-xXdOAVyzyi-ifvf7chOBb1dU3pE58Bpn7A3X28q2eBoHW44?purpose=inline)
+
+**Mode sombre**
+
+Bleu nuit, turquoise, accents dorés et contraste élevé.
+
+### **Organisation de l'interface**
+
+- Logo COAST-IA Global.
+- Menu latéral avec les différents modules.
+- Barre de recherche géographique mondiale.
+- Carte interactive centrale.
+- Panneau des paramètres d'analyse.
+- Indicateurs clés à droite.
+- Graphiques et tableaux statistiques en bas.
+- Bouton de basculement clair/sombre.
+- Profil utilisateur et notifications.
+- Indicateur de connexion à Google Earth Engine.
+- Mode plein écran.
+- Interface responsive pour ordinateur, tablette et téléphone.
+
+# **3. Recherche et exploration à l'échelle mondiale**
+
+L'utilisateur ne doit plus être limité à une zone d'étude prédéfinie.
+
+[New Google Earth capabilities empower professionals and explorers | by Google Earth | Google Earth and Earth Engine | Medium](https://images.openai.com/static-rsc-4/O-bqWZfa2k9i6xXhn5hhowtlgXQnAhcrwWtQ-wnyLnUb1GpqQaZOWmvONIqserxLpO9PvXmL798womGb_vbQdcMJPY7Kekj_Vl6TsRfb1ad7s3eQS2fxMOGRMXz4fK9VYsSR2WmEv_ArMYI5zoOStnMcyhbtlh8b2SAWRPSzYKs?purpose=inline)
+
+[medium.com](https://medium.com/google-earth/new-google-earth-capabilities-empower-professionals-and-explorers-b9df5623a7d3?utm_source=chatgpt.com)
+
+### **Fonctionnalités de recherche**
+
+- Recherche par continent.
+- Recherche par pays.
+- Recherche par région ou ville.
+- Recherche par plage ou zone côtière.
+- Recherche par coordonnées GPS.
+- Recherche par nom de site.
+- Dessin d'un point, d'une ligne ou d'un polygone.
+- Import d'une zone d'étude personnelle.
+- Sélection d'une zone administrative.
+- Enregistrement des zones favorites.
+- Historique des recherches.
+
+### **Formats géographiques à supporter**
+
+| Format        | Utilisation                              |
+| ------------- | ---------------------------------------- |
+| GeoJSON       | Import des géométries                    |
+| Shapefile ZIP | Limites administratives et zones d'étude |
+| KML / KMZ     | Données Google Earth                     |
+| GeoPackage    | Données SIG                              |
+| CSV           | Points avec coordonnées                  |
+| GeoTIFF       | Données raster                           |
+
+### **Exemples de zones analysables**
+
+L'utilisateur pourra sélectionner les côtes marocaines, françaises, espagnoles, égyptiennes, américaines ou asiatiques, puis lancer ses propres traitements sur une zone délimitée.
+
+**Il ne faut pas lancer un calcul simultané sur tous les pixels de la planète.** Les grandes analyses devront être découpées en zones et traitées progressivement.
+
+# **4. Tableau de bord intelligent**
+
+Le tableau de bord devra s'adapter automatiquement à la zone géographique sélectionnée.
+
+Érosion
+
+## **ha / m/an**
+
+Accrétion
+
+## **ha / m/an**
+
+Bilan net
+
+## **ha**
+
+Altitude
+
+## **m**
+
+Surface marine
+
+## **km²**
+
+Vulnérabilité
+
+## **Indice**
+
+Végétation
+
+## **NDVI**
+
+Couverture valide
+
+## **%**
+
+Trait de côte
+
+## **km**
+
+### **Graphiques dynamiques**
+
+- Évolution de l'érosion et de l'accrétion.
+- Variation du trait de côte.
+- Évolution des surfaces d'eau.
+- Évolution de la végétation.
+- Distribution des altitudes et des pentes.
+- Comparaison entre plusieurs zones côtières.
+- Répartition des classes de vulnérabilité.
+- Séries temporelles et tendances statistiques.
+
+Tous les indicateurs doivent provenir des véritables traitements ou de résultats archivés clairement identifiés.
+
+# **5. Module de télédétection et d'intelligence artificielle**
+
+## **5.1. Sources de données**
+
+| Source                   | Utilisation                                    |
+| ------------------------ | ---------------------------------------------- |
+| Landsat 5, 7, 8 et 9     | Analyse historique du littoral                 |
+| Sentinel-2               | Analyse multispectrale récente                 |
+| Sentinel-1               | Analyse radar complémentaire                   |
+| Copernicus DEM           | Modélisation du relief                         |
+| SRTM                     | Analyse topographique selon la couverture      |
+| JRC Global Surface Water | Référence historique des surfaces en eau       |
+| OpenStreetMap            | Routes, bâtiments et infrastructures           |
+| ETOPO / GEBCO            | Relief sous-marin et bathymétrie régionale     |
+| ERA5                     | Variables météorologiques et climatiques       |
+| Données marégraphiques   | Prise en compte des marées lorsque disponibles |
+
+## **5.2. Indices spectraux**
+
+[Biodiversity Hotspot Explorer](https://images.openai.com/static-rsc-4/lH2q4hCYQ0ox491Lx0CHYUgV39Pug-dIpMCGPRBKL3EGGVYCXZIqxWZSf7xH_BdzaeaSeG1oe1S_2d0DsCidkG-wW8cnkSVpuaIumONLxtAiz2HYpWFMtxVA0-ZIOe-q9MTRoJ-EpqPZb3k7tyWeAgFOYjRwrOWCCFbBo2od9ZQ?purpose=inline)
+
+**NDVI — Végétation**
+
+\\[ \frac{NIR-Red}{NIR+Red} \\]
+
+[Sentinel-2 120 m Mosaic - NDWI | Sentinel Hub custom scripts](https://images.openai.com/static-rsc-4/O7wpKIcYZ5aQTJ0FTg2wR6KMqaLsgwappNs5PLdVY85dAWie6RfhBGtG2UfToDZkUjcTz_05ppXPKxNemDrJCSFUY73gBm65Qu2fdDsuokGwZVarzufYxgg8iZtVPhG-CrqylEP9S6EKzKlaFSDH9vngZPP8nc6D3pr6hyY-lu4?purpose=inline)
+
+**NDWI — Détection de l'eau**
+
+\\[ \frac{Green-NIR}{Green+NIR} \\]
+
+[Water Bodies’ Mapping from Sentinel-2 Imagery with Modified Normalized Difference Water Index at 10-m Spatial Resolution Produced by Sharpening the SWIR Band | MDPI](https://images.openai.com/static-rsc-4/pHBXN60lbIiSclv8m6VRndAGpwn9ogD3vL1msqqoboNvFWdJK-I_9nFke5OQh82imf2fJvDPGAuXGjnT2-qfsbPEy4pGhtzVwB8PZPRuP2oBMBWp2D09DSkxiUe-B7oZpx6RPEYwb7yzGFHFai9WYYGXfA9cxpzHzRSZichwK9E?purpose=inline)
+
+**MNDWI — Extraction de l'eau**
+
+\\[ \frac{Green-SWIR_1}{Green+SWIR_1} \\]
+
+[🏙️ NDBI (Normalized Difference Built-up Index)](https://images.openai.com/static-rsc-4/Enux2Fzmw6ZtCAYsBON1yiCgLDlV_YmBeZc3NbhYFD0MrVEr-Alaf6usFt0axpM1POrBWsrxHaG0SlBW0p7Jd-aJiy21h5icdj-LEHEYD5MR6RT_DU2rQXm4NUpCQhQbqyC_yC3TF1HgWcColN-6kI611ckHyy-O-XuqcJKom1c?purpose=inline)
+
+**NDBI — Zones bâties**
+
+\\[ \frac{SWIR_1-NIR}{SWIR_1+NIR} \\]
+
+### **Indices complémentaires**
+
+- NDMI : humidité de la végétation.
+- SAVI : végétation en présence de sols nus.
+- NBR : surfaces potentiellement brûlées.
+- EVI : caractérisation de la végétation.
+- AWEI : extraction automatique de l'eau.
+- BSI : identification des sols nus.
+
+Chaque indice devra disposer d'une légende dynamique, d'une palette de couleurs, d'un histogramme, de statistiques et d'une option d'export GeoTIFF.
+
+## **5.3. Algorithmes d'intelligence artificielle**
+
+| Algorithme            | Rôle dans COAST-IA                                           |
+| --------------------- | ------------------------------------------------------------ |
+| Random Forest         | Classification supervisée des surfaces                       |
+| SVM                   | Comparaison des performances de classification               |
+| CART                  | Classification par arbre de décision                         |
+| K-means               | Regroupement exploratoire non supervisé                      |
+| Régression linéaire   | Estimation des tendances temporelles                         |
+| Deep Learning – U-Net | Segmentation avancée des zones côtières, en évolution future |
+
+Le SIGiste pourra choisir son modèle, gérer ses échantillons d'apprentissage et comparer les performances des différents algorithmes.
+
+### **Validation scientifique**
+
+- Matrice de confusion.
+- Exactitude globale.
+- Précision et rappel.
+- Score F1.
+- Indice Kappa.
+- Validation spatiale indépendante.
+- Estimation des incertitudes.
+- Comparaison avec les références de terrain disponibles.
+
+# **6. Module d'analyse du trait de côte**
+
+[Assessment of Damage and Adaptation Strategies for Structures and Infrastructure from Storm Surge and Sea Level Rise for a Coastal Community in Rhode Island, United States | MDPI](https://images.openai.com/static-rsc-4/Or0qDc1rAY1FKjrKCXCoCGKFvp8qwokgyHy0Hw8e27Y215d1o3ZSX6VCXM2PvGutHidprFtBSE0EZj0c0B2Xp2Svlj2RGH9_mAK74qAm0etXOkMzCyqslBX7mHYx5OgMD0CRGyFgV7bN5aj2vHvLyOJKnNjBk_mF5Bj12_IONhA?purpose=inline)
+
+[mdpi.com](https://www.mdpi.com/2077-1312/4/4/67?utm_source=chatgpt.com)
+
+### **Traitements disponibles**
+
+- Extraction automatique du trait de côte.
+- Classification eau/terre.
+- Détection des changements.
+- Génération de corridors côtiers.
+- Calcul des surfaces d'érosion.
+- Calcul des surfaces d'accrétion.
+- Génération automatique des transects.
+- Calcul du recul et de l'avancée du trait de côte.
+- Comparaison de plusieurs dates.
+- Création de secteurs côtiers personnalisés.
+
+### **Indicateurs de déplacement**
+
+| Indicateur | Signification                             |
+| ---------- | ----------------------------------------- |
+| NSM        | Déplacement net du trait de côte          |
+| EPR        | Vitesse moyenne entre deux dates          |
+| SCE        | Amplitude maximale des déplacements       |
+| LRR        | Tendance calculée par régression linéaire |
+| WLR        | Régression pondérée par les incertitudes  |
+
+Il faudra distinguer les déplacements apparents observés sur les images et les changements géomorphologiques réellement confirmés.
+
+# **7. Module MNT, relief et topographie**
+
+C'est une partie très importante à ajouter pour comprendre pourquoi certaines zones côtières sont plus vulnérables que d'autres.
+
+**Carte altimétrique**
+
+**Carte des pentes**
+
+**Carte des expositions**
+
+**Ombrage du relief**
+
+### **Traitements topographiques**
+
+- Altitude minimale, maximale et moyenne.
+- Classification altimétrique.
+- Calcul des pentes en degrés et en pourcentage.
+- Calcul des expositions.
+- Ombrage du relief — Hillshade.
+- Courbes de niveau.
+- Rugosité du terrain.
+- Profils topographiques.
+- Identification des zones basses.
+- Cartographie des falaises.
+- Analyse des bassins versants côtiers.
+- Direction et accumulation des écoulements.
+- Extraction du réseau hydrographique.
+
+Attention à la distinction entre **MNT et MNS** : le Copernicus DEM représente une surface comprenant notamment la végétation et les constructions, et non systématiquement le terrain nu.&#x20;
+
+# **8. Visualisation 3D et animation**
+
+[Cape Town, South Africa, Perspective View, Landsat Image over SRTM Elevation - NASA Science](https://images.openai.com/static-rsc-4/aMbpv5PtZ8QF_zkP2IGkINXs01E5IzmpX6XDqAuumPDHRTrRzVPZVF4VuYyT3b3jgg0hb81FF6dIcM-xughrHULbXDzjDFlsLudVnB5LFa5ecMDT5c5BiQCsrcsMbV39AY5ZXtScRZSoTQH1wQ9ztHWown9GTOR6EUeX32l5LXg?purpose=inline)
+
+[Create a bold 3D Earth graphic in ArcGIS Pro | pt 1: Terrain](https://images.openai.com/static-rsc-4/q0H8Rlm-EWGm1TTm5uVQgFv_D50guTu-uxks7H3d4Ru-UWXGyhuOpG3uU4ZXbQmVE3dkJPXUPQ4drveEdo6bMzE4luypp13w3Irlbjxj6ReoVMbZnLCkFMxsk3_a2lw2c-5pi3bmTA5biy8qDXdqexDcl0dEQq5wKz0H97tY1co?purpose=inline)
+
+[Point Saint George Biodiversity Survey findings – MARINe](https://images.openai.com/static-rsc-4/zDcY1z8kqlAXyw_lOpz0WJygrRq2tWenaLIqhLQs4p5GjrucbkQ_f-FGs_GvTR9FI1QZd7xw_cScp9GIPxpsZ6QQdQK5nTf4HlLLstxsM-8DXKTzxGXBEpDZyQLIQNayelRnNGviWlEgczHceLkIMHM7wGJsRRo_bwLiN59Tlb8?purpose=inline)
+
+18
+
+### **Fonctionnalités 3D à intégrer**
+
+- Globe terrestre interactif.
+- Navigation et rotation 360°.
+- Inclinaison de la caméra.
+- Modèle numérique d'altitude en 3D.
+- Drapage des images satellites sur le relief.
+- Superposition des couches SIG.
+- Affichage des bâtiments lorsque disponibles.
+- Visualisation de la bathymétrie.
+- Exagération verticale réglable.
+- Coupe topographique interactive.
+- Survol automatique d'une région côtière.
+- Animation des changements dans le temps.
+
+### **Simulation de scénarios**
+
+### **Exemple de simulation de montée du niveau marin**
+
+Hausse du niveau marin
+
+### **1.0 m**
+
+0 m
+
+2,5 m
+
+5 m
+
+Illustration conceptuelle, et non une véritable prévision de submersion. La simulation réelle devra prendre en compte les altitudes, les connexions hydrauliques, les marées et les incertitudes.
+
+Pour la 3D, je recommande **CesiumJS**, en complément de la carte 2D existante.
+
+Pour la bathymétrie, les modèles globaux comme ETOPO permettent une représentation régionale, mais leur résolution ne suffit pas nécessairement aux études détaillées de plages et de petits ports.&#x20;
+
+# **9. Analyse temporelle et animations satellitaires**
+
+[Map in a minute: Map coastal property loss using ArcGIS Online and ArcGIS Living Atlas](https://images.openai.com/static-rsc-4/x4yoY0hI-EPa5EbG6iSthT-55AZXGvHnz-GCDUeEra4glYYa1aiaezXJTLTKAeOxiX56-Web9gcM168IG6F8lL9CMYEpdKFxZwUpuDERCz3Y4Dt811RhYa1w7GdOm1UrWyDwGOoGAOw7w9KPqdVr98kAMJAeGrRQT7UAB5CdjX4?purpose=inline)
+
+[esri.com](https://www.esri.com/arcgis-blog/products/arcgis-living-atlas/mapping/map-in-a-minute-coastal-property?utm_source=chatgpt.com)
+
+Le module devra contenir :
+
+- Curseur de comparaison avant/après.
+- Deux cartes synchronisées.
+- Animation chronologique automatique.
+- Lecture, pause et vitesse réglable.
+- Comparaison annuelle, saisonnière et mensuelle selon les données disponibles.
+- Animation du trait de côte.
+- Animation de l'évolution des indices.
+- Export de l'animation en GIF ou MP4.
+- Comparaison entre Landsat et Sentinel-2.
+
+Les dates proposées doivent dépendre réellement du capteur utilisé. Par exemple, Sentinel-2 ne permet pas de produire une série d'images de l'année 2000.
+
+# **10. Module des risques côtiers**
+
+Ce module donnera une dimension supplémentaire à ton projet, en allant au-delà de la simple cartographie.
+
+Érosion côtière
+
+Submersion marine
+
+Instabilité des falaises
+
+Pression urbaine
+
+Dégradation écologique
+
+Impact des tempêtes
+
+### **Cartographie de la vulnérabilité côtière**
+
+Combiner plusieurs critères :
+
+- Altitude.
+- Pente.
+- Proximité du trait de côte.
+- Vitesse de recul.
+- Géologie.
+- Occupation du sol.
+- Densité des constructions.
+- Exposition aux vagues.
+- Niveau marin.
+- Présence d'infrastructures sensibles.
+
+Le SIGiste pourra utiliser une analyse multicritère de type AHP, modifier les pondérations et produire une carte de vulnérabilité.
+
+**Classification de la vulnérabilité**
+
+Très faible
+
+Faible
+
+Modérée
+
+Élevée
+
+Très élevée
+
+Les résultats devront être présentés comme des évaluations nécessitant une validation, et non comme des alertes officielles garanties.
+
+# **11. Gestion des utilisateurs et des rôles**
+
+Je recommande **cinq profils distincts**, avec la possibilité pour l'administrateur de personnaliser leurs permissions.
+
+**Administrateur principal**
+
+Contrôle général de la plateforme
+
+**SIGiste**Gestion des données et calculs
+
+**Expert / Validateur**Validation scientifique
+
+**Utilisateur**Consultation et projets personnels
+
+**Visiteur**Accès aux données publiques
+
+## **11.1. Administrateur principal**
+
+L'administrateur devra contrôler toute l'application :
+
+- Créer, modifier et désactiver les utilisateurs.
+- Créer de nouveaux rôles.
+- Attribuer les permissions.
+- Gérer toutes les couches.
+- Gérer toutes les données géographiques.
+- Valider la publication des résultats.
+- Superviser les calculs GEE.
+- Gérer les quotas.
+- Consulter les statistiques d'utilisation.
+- Gérer les sauvegardes.
+- Configurer l'application.
+- Gérer son logo et son identité visuelle.
+- Consulter le journal de sécurité.
+- Suspendre temporairement les traitements.
+
+## **11.2. SIGiste**
+
+Le SIGiste représente le principal utilisateur technique.
+
+Il pourra :
+
+- Créer des projets SIG.
+- Rechercher et délimiter des zones partout dans le monde.
+- Importer des couches raster et vectorielles.
+- Modifier les styles et les symbologies.
+- Gérer les données de ses projets ou les couches qui lui sont attribuées.
+- Calculer les indices spectraux.
+- Exécuter Random Forest et les autres modèles autorisés.
+- Générer les MNT, pentes et courbes de niveau.
+- Générer les transects.
+- Construire des analyses multicritères.
+- Produire les cartes de risques.
+- Exporter les résultats.
+- Soumettre ses résultats pour validation et publication.
+
+## **11.3. Expert / Validateur**
+
+- Vérifier la méthodologie.
+- Contrôler la qualité scientifique des résultats.
+- Examiner les matrices de confusion.
+- Vérifier les métadonnées.
+- Approuver ou refuser les résultats.
+- Demander des corrections au SIGiste.
+
+## **11.4. Utilisateur enregistré**
+
+- Créer son compte.
+- Gérer son profil.
+- Consulter les cartes et résultats autorisés.
+- Enregistrer des zones favorites.
+- Créer des projets de consultation.
+- Télécharger les données publiques.
+- Demander un traitement au SIGiste.
+- Recevoir des notifications.
+
+## **11.5. Visiteur**
+
+Sans compte ni mot de passe :
+
+- Accéder au tableau de bord public.
+- Naviguer sur la carte.
+- Rechercher les zones géographiques.
+- Consulter les couches publiées.
+- Consulter les statistiques publiques.
+- Tester la visualisation 3D publique.
+
+Les nouveaux calculs restent réservés aux utilisateurs qui disposent de la permission correspondante.
+
+## **Matrice de permissions**
+
+| Action                          | Visiteur | Utilisateur | SIGiste          | Expert           | Admin |
+| ------------------------------- | -------- | ----------- | ---------------- | ---------------- | ----- |
+| Consulter les données publiques | ✅        | ✅           | ✅                | ✅                | ✅     |
+| Enregistrer des favoris         | ❌        | ✅           | ✅                | ✅                | ✅     |
+| Importer des couches SIG        | ❌        | ❌           | ✅                | Selon droit      | ✅     |
+| Lancer les calculs GEE          | ❌        | ❌           | ✅                | Selon droit      | ✅     |
+| Modifier les couches attribuées | ❌        | ❌           | ✅                | Selon droit      | ✅     |
+| Valider les résultats           | ❌        | ❌           | ❌                | ✅                | ✅     |
+| Publier les résultats           | ❌        | ❌           | Sur autorisation | Sur autorisation | ✅     |
+| Créer des rôles                 | ❌        | ❌           | ❌                | ❌                | ✅     |
+| Gérer toutes les données        | ❌        | ❌           | ❌                | ❌                | ✅     |
+| Gérer la sécurité               | ❌        | ❌           | ❌                | ❌                | ✅     |
+
+# **12. Espace d'administration**
+
+[Platform & administration, FixFirst features](https://images.openai.com/static-rsc-4/AQXLrb54BYSK_k1knViEt1zGOga-tQI_tkXFV5rCKpTWF8pmqoY_KpFgF1znnSu7yskXX8NDyCehO1pMuASyGGCGs-8k1w_ZvuyLuU-BiH7JPqZ0z-A4KQk-40C_tMTudfdxx_UpxQLm4WwJVdp4J3fJ6fSYY-FgB_J71g5sHxE?purpose=inline)
+
+[fixfirst.io](https://fixfirst.io/features/category/platform?utm_source=chatgpt.com)
+
+L'administration doit avoir sa propre interface, différente du tableau de bord cartographique.
+
+| Rubrique             | Fonctionnalités                                              |
+| -------------------- | ------------------------------------------------------------ |
+| Vue générale         | Nombre de comptes, projets, traitements et état des services |
+| Utilisateurs         | Création, modification, suspension et réactivation           |
+| Rôles et permissions | Configuration personnalisable des droits                     |
+| Catalogue de couches | Sources, propriétaires, styles et visibilité                 |
+| Gestion des données  | Import, archivage, versions et métadonnées                   |
+| Traitements          | Suivi des calculs, erreurs et annulation des tâches          |
+| Validation           | Approbation des résultats scientifiques                      |
+| Sécurité             | Journal des connexions et événements                         |
+| Sauvegardes          | Sauvegarde et restauration                                   |
+| Configuration        | Identité visuelle, paramètres et maintenance                 |
+
+# **13. Gestion professionnelle des couches SIG**
+
+Chaque couche devra être accompagnée de métadonnées.
+
+### **Informations à enregistrer**
+
+- Nom et description.
+- Type de géométrie.
+- Source des données.
+- Date d'acquisition.
+- Système de coordonnées.
+- Résolution spatiale.
+- Emprise géographique.
+- Propriétaire.
+- Méthode de traitement.
+- Statut de validation.
+- Licence.
+- Version.
+- Visibilité et permissions.
+
+### **Outils cartographiques**
+
+- Modification de la symbologie.
+- Transparence.
+- Réorganisation des couches.
+- Groupement des couches.
+- Légendes automatiques.
+- Filtrage attributaire.
+- Sélection spatiale.
+- Requêtes géographiques.
+- Mesure des distances et surfaces.
+- Buffer.
+- Intersection.
+- Découpage.
+- Fusion.
+- Téléchargement.
+
+# **14. Module de sécurité**
+
+La sécurité doit être intégrée au backend et ne pas dépendre uniquement de l'affichage des boutons dans l'interface.
+
+**Authentification**
+
+Connexion individuelle, mots de passe hachés et réinitialisation sécurisée.
+
+**Autorisation**
+
+Vérification des rôles et permissions dans chaque route API.
+
+**Double authentification**
+
+Protection supplémentaire des administrateurs.
+
+**Protection des secrets**
+
+Identifiants GEE et Redis conservés exclusivement côté serveur.
+
+**Gestion des sessions**
+
+Expiration et révocation des sessions.
+
+**Journal d'audit**
+
+Traçabilité des calculs, modifications et accès sensibles.
+
+**Sauvegardes**
+
+Protection contre la perte ou la corruption des données.
+
+**Limitation des abus**
+
+Quotas par utilisateur, validation des fichiers et limitation du nombre de requêtes.
+
+Prévoir également HTTPS, la protection contre les injections SQL et XSS, les contrôles CSRF lorsque nécessaires et la vérification systématique des accès aux projets privés.
+
+# **15. Architecture technique recommandée**
+
+| Technologie          | Rôle                                           |
+| -------------------- | ---------------------------------------------- |
+| React / TypeScript   | Interface utilisateur                          |
+| Tailwind CSS         | Design clair et sombre                         |
+| MapLibre GL JS       | Cartographie 2D avancée                        |
+| CesiumJS             | Globe et relief 3D                             |
+| FastAPI              | Backend Python                                 |
+| Google Earth Engine  | Traitements satellitaires                      |
+| PostgreSQL / PostGIS | Base de données géospatiales                   |
+| Redis                | Cache, sessions et suivi temporaire des tâches |
+| Stockage objet       | Images, rasters et rapports                    |
+| GeoServer, optionnel | Publication des services géographiques         |
+| GDAL / Rasterio      | Traitements raster                             |
+| GeoPandas / Shapely  | Traitements vectoriels                         |
+| ECharts              | Graphiques interactifs                         |
+| GitHub               | Gestion du code source                         |
+| Vercel               | Hébergement de l'interface et API adaptées     |
+
+### **Organisation du système**
+
+UtilisateurInterface COAST-IAAPI FastAPI sécuriséeAuthentification et permissionsGestionnaire de traitementsPostgreSQL / PostGISGoogle Earth EngineFile des tâches et RedisRésultats géospatiauxStockage des fichiersCartographie 2D et 3D
+
+Pour les calculs lourds, il faut prévoir des tâches asynchrones. Earth Engine dispose d'un environnement de traitement par lots adapté aux calculs volumineux et aux exports différés.&#x20;
+
+Il n'est donc pas nécessaire de faire attendre l'utilisateur devant une requête HTTP pendant toute la durée du calcul.
+
+# **16. Conception de la base de données**
+
+| Table                | Contenu                              |
+| -------------------- | ------------------------------------ |
+| `users`              | Comptes utilisateurs                 |
+| `roles`              | Rôles disponibles                    |
+| `permissions`        | Droits détaillés                     |
+| `role_permissions`   | Association des rôles et permissions |
+| `projects`           | Projets géographiques                |
+| `project_members`    | Membres des projets                  |
+| `study_areas`        | Zones d'étude                        |
+| `layers`             | Catalogue des couches                |
+| `layer_versions`     | Historique des couches               |
+| `datasets`           | Sources de données                   |
+| `analysis_jobs`      | Traitements exécutés                 |
+| `analysis_results`   | Résultats des calculs                |
+| `validation_records` | Contrôles scientifiques              |
+| `reports`            | Rapports générés                     |
+| `notifications`      | Notifications                        |
+| `favorites`          | Zones favorites                      |
+| `audit_logs`         | Journal des actions                  |
+
+Redis pourra continuer à être utilisé, mais pour une application mondiale et multi-utilisateur, **PostGIS est recommandé pour les données géographiques persistantes**.
+
+# **17. Assistant intelligent COAST-IA**
+
+Ajouter un assistant spécialisé capable de :
+
+- Expliquer les indices spectraux.
+- Expliquer les résultats des calculs.
+- Comparer plusieurs zones côtières.
+- Identifier les secteurs présentant une érosion importante.
+- Proposer des pistes de protection.
+- Expliquer les limites des traitements.
+- Générer un résumé scientifique.
+- Aider à interpréter les cartes.
+- Générer des rapports en français, arabe et anglais.
+
+L'assistant doit exploiter les résultats effectivement calculés et ne jamais inventer de valeurs.
+
+# **18. Génération automatique des rapports**
+
+Chaque SIGiste pourra produire un rapport comprenant :
+
+1. Page de garde personnalisée.
+2. Identification de la zone d'étude.
+3. Carte de localisation.
+4. Sources des données.
+5. Méthodologie.
+6. Cartes des indices spectraux.
+7. Analyse du trait de côte.
+8. Résultats statistiques.
+9. Analyse topographique.
+10. Cartes de vulnérabilité.
+11. Validation scientifique.
+12. Recommandations et limites.
+
+Formats d'export : PDF, CSV, Excel, GeoJSON, GeoTIFF, PNG et, selon les traitements, KML ou Shapefile.
+
+# **19. Planning de réalisation**
+
+Je recommande de développer cette version en plusieurs phases, afin de ne pas perdre les fonctionnalités de ton projet existant.
+
+| Phase | Travaux                                        | Durée indicative |
+| ----- | ---------------------------------------------- | ---------------- |
+| 1     | Stabilisation de COAST-IA et des comptes       | 1 semaine        |
+| 2     | Recherche mondiale et zones personnalisées     | 2 semaines       |
+| 3     | Catalogue SIG et base PostGIS                  | 2 à 3 semaines   |
+| 4     | Généralisation des traitements Earth Engine    | 3 à 4 semaines   |
+| 5     | MNT, relief et analyses topographiques         | 2 à 3 semaines   |
+| 6     | Visualisation 3D et animations                 | 2 à 4 semaines   |
+| 7     | Analyses de vulnérabilité                      | 2 à 4 semaines   |
+| 8     | Administration avancée et sécurité             | 2 à 3 semaines   |
+| 9     | Assistant IA et rapports automatiques          | 2 à 3 semaines   |
+| 10    | Tests scientifiques, techniques et déploiement | 2 à 3 semaines   |
+
+Ce planning est indicatif et devra être adapté selon les ressources, les données disponibles et le nombre de développeurs.
+
+# **20. Critères de réussite de l'application finale**
+
+Avant de considérer COAST-IA Global comme terminée, il faudra vérifier :
+
+- Recherche géographique mondiale fonctionnelle.
+- Calculs sur des zones personnalisées.
+- Véritables résultats Google Earth Engine.
+- Carte 2D et relief 3D.
+- MNT, pentes, expositions et profils topographiques.
+- Animations temporelles.
+- Gestion complète des rôles et permissions.
+- Espace administrateur indépendant.
+- Espace SIGiste complet.
+- Catalogue de données géographiques.
+- Validation scientifique des résultats.
+- Protection des données et des comptes.
+- Exports cartographiques et statistiques.
+- Rapports automatiques.
+- Mode clair et sombre homogènes.
+- Gestion des erreurs et des quotas.
+- Tests de performance.
+- Documentation technique et guide utilisateur.
+
+## **Mon avis professionnel sur ton projet**
+
+Meriem, avec cette évolution, **COAST-IA Global pourrait devenir un excellent projet de portfolio de géomaticienne**, car il démontrerait tes compétences dans plusieurs domaines :
+
+- Géomatique et WebSIG.
+- Télédétection.
+- Intelligence artificielle.
+- Analyse spatiale et environnementale.
+- Développement informatique.
+- Administration de bases de données.
+- Sécurité informatique.
+- Visualisation géographique 3D.
+
+Je te recommande toutefois de commencer par rendre parfaitement fiable la recherche mondiale, les calculs GEE et la gestion des utilisateurs, avant d'ajouter la 3D et les simulations avancées.
+
+L'hébergement entièrement gratuit et des calculs mondiaux illimités ne peuvent pas être garantis : il faudra tenir compte des quotas, du temps de traitement et des ressources de stockage. Ce plan représente la **version cible de l'application**, et non des fonctionnalités déjà développées.

@@ -11,6 +11,7 @@ _LIMITS={"jobs":(16,3600),"layers":(64,3600),"tiles":(1600,600),"maps":(80,3600)
 PUBLIC={"/","/index.html","/api/status","/accueil.html","/accounts.css","/accounts.js","/assets/coast-logo.png","/assets/panorama-coast.png","/api/health","/api/auth/me","/api/auth/login","/api/auth/register","/api/auth/logout"}
 
 # Published results only; never expose private training assets or arbitrary static files.
+PUBLIC.update({"/global.css","/global.js","/classic.html","/api/global/public","/assets/coast-atmosphere.png"})
 PUBLIC.update('/maps/Carte_'+period+'.'+fmt for period in ('2000-2010','2010-2018','2018-2026','2000-2026') for fmt in ('png','pdf'))
 PUBLIC.add('/maps/Atlas_COAST_IA.pdf')
 PUBLIC.update('/data/'+name for name in ('bilans.csv','cartes.geojson','resultats.json','secteurs.csv','transects.json','validation.csv'))
@@ -18,6 +19,8 @@ PUBLIC.update('/data/'+name for name in ('bilans.csv','cartes.geojson','resultat
 def category(method,path):
     if method=="POST" and path in ("/api/jobs","/api/sentinel/jobs"):return "jobs"
     if path.startswith("/api/layers/"):return "layers"
+    if path=="/api/global/compute":return "jobs"
+    if path.startswith("/api/global/tiles/"):return "tiles"
     if path.startswith("/api/tiles/"):return "tiles"
     if path.startswith("/api/map/") or (path.startswith("/api/sentinel/jobs/") and ("/map/" in path or "/image/" in path)):return "maps"
     if method=="POST" and path in ("/api/report","/api/assistant/ask"):return "reports"

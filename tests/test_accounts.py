@@ -25,6 +25,8 @@ class AccountsTest(unittest.TestCase):
     def test_public_and_permissions(self):
         r=self.client.get("/")
         self.assertEqual(r.status_code,200)
+        self.assertIn('id="map"',r.text)
+        r=self.client.get('/classic.html')
         self.assertIn('id="mapCanvas"',r.text)
         self.assertIn('studio-public-v3',r.text)
         self.assertIn('studio-public-script',r.text)
