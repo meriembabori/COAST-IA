@@ -1,0 +1,17 @@
+.git
+.venv
+__pycache__
+**/__pycache__
+*.pyc
+.env*
+*.key
+*credentials*
+tests
+*.zip
+*.sh
+*.md
+
+*service-account*.json
+*private-key*.json
+*.pem
+render.yaml

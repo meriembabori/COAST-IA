@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const {evaluate,direction}=require('../dist/solutions.js');
+const d=require('../dist/data/resultats.json');
+const make=(r)=>({sensor:'Landsat',period:r.Periode,method:'Random Forest',source:'Archive V3',scope:'Corridor côtier',erosion:r.Erosion_ha,accretion:r.Accretion_ha,coverage:r.Couverture_pct,valid:r.Surface_valide_ha,sectors:d.sectors.filter(s=>s.Periode===r.Periode)});
+const r=d.periods.find(r=>r.Periode==='2000-2026');
+let model=evaluate(make(r));assert.equal(model.direction,'gain');assert.equal(model.sectors.length,4);assert.equal(model.context.net.toFixed(2),'49.87');assert(model.sectors.every((x,i,a)=>!i||a[i-1].changed>=x.changed));
+model=evaluate(make(d.periods.find(r=>r.Periode==='2018-2026')));assert.equal(model.direction,'loss');
+const sentinel={sensor:'Sentinel-2',period:'2022-2026',method:'NDWI',source:'Calcul',scope:'Corridor',erosion:35.42,accretion:19.62,coverage:99.99,valid:6929,sectors:[]};
+model=evaluate(sentinel);assert.equal(model.direction,'loss');assert.equal(model.context.net.toFixed(2),'-15.80');assert.equal(model.sectors.length,0);
+assert.equal(direction(2,2),'balance');assert.equal(evaluate({...sentinel,valid:0}),null);assert.equal(evaluate({...sentinel,erosion:null}),null);assert.equal(evaluate({...sentinel,coverage:NaN}),null);
+model=evaluate({...make(r),pending:true,scope:'Corridor global'});assert.equal(model.context.pending,true);assert.equal(model.context.scope,'Corridor global');
+console.log('8 assertions de scénarios : archives, recul, Sentinel, équilibre, données invalides et périmètre en attente OK.');

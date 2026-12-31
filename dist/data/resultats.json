@@ -1,0 +1,455 @@
+{
+  "source": "Google Earth Engine — V3, exécution du 22 décembre 2026",
+  "area_km2": 322.1314495883,
+  "corridor_km2": 69.30314845,
+  "years": [
+    2000,
+    2010,
+    2018,
+    2026
+  ],
+  "images": {
+    "2000": 3,
+    "2010": 3,
+    "2018": 10,
+    "2026": 21
+  },
+  "periods": [
+    {
+      "Accretion_ha": 90.84892778303109,
+      "Accretion_ha_an": 9.084892778303109,
+      "Bilan_ha_an": 7.930414289066604,
+      "Bilan_net_ha": 79.30414289066604,
+      "Couverture_pct": 99.51796739223767,
+      "Duree_ans": 10,
+      "Eau_inchangee_ha": 3208.769451528263,
+      "Erosion_ha": 11.544784892365044,
+      "Erosion_ha_an": 1.1544784892365043,
+      "Periode": "2000-2010",
+      "Resolution_m": 30,
+      "Statut": "TRANSITIONS_APPARENTES",
+      "Surface_modifiee_ha": 102.39371267539613,
+      "Surface_valide_ha": 6896.908467734242,
+      "Terre_inchangee_ha": 3585.7453035305825
+    },
+    {
+      "Accretion_ha": 17.146011689918883,
+      "Accretion_ha_an": 2.1432514612398603,
+      "Bilan_ha_an": -1.8897462015642836,
+      "Bilan_net_ha": -15.117969612514269,
+      "Couverture_pct": 99.0614647038938,
+      "Duree_ans": 8,
+      "Eau_inchangee_ha": 3174.9072934256765,
+      "Erosion_ha": 32.26398130243315,
+      "Erosion_ha_an": 4.032997662804144,
+      "Periode": "2010-2018",
+      "Resolution_m": 30,
+      "Statut": "TRANSITIONS_APPARENTES",
+      "Surface_modifiee_ha": 49.40999299235203,
+      "Surface_valide_ha": 6865.2713941556285,
+      "Terre_inchangee_ha": 3640.9541077376
+    },
+    {
+      "Accretion_ha": 13.059138670563698,
+      "Accretion_ha_an": 1.6323923338204622,
+      "Bilan_ha_an": -2.0489773228764534,
+      "Bilan_net_ha": -16.391818583011627,
+      "Couverture_pct": 99.38895168838158,
+      "Duree_ans": 8,
+      "Eau_inchangee_ha": 3212.5750468587185,
+      "Erosion_ha": 29.450957253575325,
+      "Erosion_ha_an": 3.6813696566969156,
+      "Periode": "2018-2026",
+      "Resolution_m": 30,
+      "Statut": "TRANSITIONS_APPARENTES",
+      "Surface_modifiee_ha": 42.51009592413902,
+      "Surface_valide_ha": 6887.967273257383,
+      "Terre_inchangee_ha": 3632.882130474525
+    },
+    {
+      "Accretion_ha": 73.29898554764543,
+      "Accretion_ha_an": 2.8191917518325167,
+      "Bilan_ha_an": 1.9179147483087058,
+      "Bilan_net_ha": 49.86578345602635,
+      "Couverture_pct": 99.87924294064268,
+      "Duree_ans": 26,
+      "Eau_inchangee_ha": 3250.0960317052477,
+      "Erosion_ha": 23.43320209161908,
+      "Erosion_ha_an": 0.9012770035238108,
+      "Periode": "2000-2026",
+      "Resolution_m": 30,
+      "Statut": "TRANSITIONS_APPARENTES",
+      "Surface_modifiee_ha": 96.73218763926451,
+      "Surface_valide_ha": 6921.9460006971,
+      "Terre_inchangee_ha": 3575.1177813525883
+    }
+  ],
+  "sectors": [
+    {
+      "Accretion_ha": 32.164060696521226,
+      "Accretion_ha_an": 3.2164060696521224,
+      "Bilan_net_ha": 32.164060696521226,
+      "Capteur": "Landsat",
+      "Duree_ans": 10.0,
+      "Eau_inchangee_ha": 884.5847063654785,
+      "Erosion_ha": 0.0,
+      "Erosion_ha_an": 0.0,
+      "Periode": "2000-2010",
+      "Resolution_m": 30.0,
+      "Secteur": "Ras El Ma",
+      "Statut": "LIMITES_INDICATIVES_A_AJUSTER",
+      "Surface_valide_ha": 1744.7943655740987,
+      "Terre_inchangee_ha": 828.0455985120991
+    },
+    {
+      "Accretion_ha": 12.843172440926233,
+      "Accretion_ha_an": 1.2843172440926234,
+      "Bilan_net_ha": 3.7438767096283385,
+      "Capteur": "Landsat",
+      "Duree_ans": 10.0,
+      "Eau_inchangee_ha": 849.29666785107,
+      "Erosion_ha": 9.099295731297895,
+      "Erosion_ha_an": 0.9099295731297895,
+      "Periode": "2000-2010",
+      "Resolution_m": 30.0,
+      "Secteur": "Moulouya",
+      "Statut": "LIMITES_INDICATIVES_A_AJUSTER",
+      "Surface_valide_ha": 1699.8155018227656,
+      "Terre_inchangee_ha": 828.5763657994715
+    },
+    {
+      "Accretion_ha": 28.099618390202522,
+      "Accretion_ha_an": 2.8099618390202523,
+      "Bilan_net_ha": 25.65412922913537,
+      "Capteur": "Landsat",
+      "Duree_ans": 10.0,
+      "Eau_inchangee_ha": 696.9057364233863,
+      "Erosion_ha": 2.445489161067149,
+      "Erosion_ha_an": 0.24454891610671492,
+      "Periode": "2000-2010",
+      "Resolution_m": 30.0,
+      "Secteur": "Marina Saidia",
+      "Statut": "LIMITES_INDICATIVES_A_AJUSTER",
+      "Surface_valide_ha": 1585.8488846351997,
+      "Terre_inchangee_ha": 858.3980406605438
+    },
+    {
+      "Accretion_ha": 17.742076255381107,
+      "Accretion_ha_an": 1.7742076255381107,
+      "Bilan_net_ha": 17.742076255381107,
+      "Capteur": "Landsat",
+      "Duree_ans": 10.0,
+      "Eau_inchangee_ha": 777.9547920090902,
+      "Erosion_ha": 0.0,
+      "Erosion_ha_an": 0.0,
+      "Periode": "2000-2010",
+      "Resolution_m": 30.0,
+      "Secteur": "Plage Saidia",
+      "Statut": "LIMITES_INDICATIVES_A_AJUSTER",
+      "Surface_valide_ha": 1866.39355838372,
+      "Terre_inchangee_ha": 1070.6966901192486
+    },
+    {
+      "Accretion_ha": 1.2609200105071068,
+      "Accretion_ha_an": 0.15761500131338835,
+      "Bilan_net_ha": -6.6860628250767205,
+      "Capteur": "Landsat",
+      "Duree_ans": 8.0,
+      "Eau_inchangee_ha": 872.6327450416259,
+      "Erosion_ha": 7.946982835583827,
+      "Erosion_ha_an": 0.9933728544479784,
+      "Periode": "2010-2018",
+      "Resolution_m": 30.0,
+      "Secteur": "Ras El Ma",
+      "Statut": "LIMITES_INDICATIVES_A_AJUSTER",
+      "Surface_valide_ha": 1733.5629292989195,
+      "Terre_inchangee_ha": 851.7222814112025
+    },
+    {
+      "Accretion_ha": 10.523701600379804,
+      "Accretion_ha_an": 1.3154627000474755,
+      "Bilan_net_ha": 4.759576119131902,
+      "Capteur": "Landsat",
+      "Duree_ans": 8.0,
+      "Eau_inchangee_ha": 832.7340662594818,
+      "Erosion_ha": 5.764125481247902,
+      "Erosion_ha_an": 0.7205156851559877,
+      "Periode": "2010-2018",
+      "Resolution_m": 30.0,
+      "Secteur": "Moulouya",
+      "Statut": "LIMITES_INDICATIVES_A_AJUSTER",
+      "Surface_valide_ha": 1684.1369216064911,
+      "Terre_inchangee_ha": 835.1150282653816
+    },
+    {
+      "Accretion_ha": 4.787119128160617,
+      "Accretion_ha_an": 0.5983898910200771,
+      "Bilan_net_ha": -8.54218822682605,
+      "Capteur": "Landsat",
+      "Duree_ans": 8.0,
+      "Eau_inchangee_ha": 692.3125343912375,
+      "Erosion_ha": 13.329307354986668,
+      "Erosion_ha_an": 1.6661634193733335,
+      "Periode": "2010-2018",
+      "Resolution_m": 30.0,
+      "Secteur": "Marina Saidia",
+      "Statut": "LIMITES_INDICATIVES_A_AJUSTER",
+      "Surface_valide_ha": 1581.9761867900984,
+      "Terre_inchangee_ha": 871.5472259157136
+    },
+    {
+      "Accretion_ha": 0.5742709508713554,
+      "Accretion_ha_an": 0.07178386885891942,
+      "Bilan_net_ha": -4.649294679743402,
+      "Capteur": "Landsat",
+      "Duree_ans": 8.0,
+      "Eau_inchangee_ha": 777.2003988466431,
+      "Erosion_ha": 5.2235656306147575,
+      "Erosion_ha_an": 0.6529457038268447,
+      "Periode": "2010-2018",
+      "Resolution_m": 30.0,
+      "Secteur": "Plage Saidia",
+      "Statut": "LIMITES_INDICATIVES_A_AJUSTER",
+      "Surface_valide_ha": 1865.5391991416625,
+      "Terre_inchangee_ha": 1082.5409637135333
+    },
+    {
+      "Accretion_ha": 0.4503275156021118,
+      "Accretion_ha_an": 0.05629093945026398,
+      "Bilan_net_ha": -5.674145326018333,
+      "Capteur": "Landsat",
+      "Duree_ans": 8.0,
+      "Eau_inchangee_ha": 880.1294003616076,
+      "Erosion_ha": 6.124472841620445,
+      "Erosion_ha_an": 0.7655591052025557,
+      "Periode": "2018-2026",
+      "Resolution_m": 30.0,
+      "Secteur": "Ras El Ma",
+      "Statut": "LIMITES_INDICATIVES_A_AJUSTER",
+      "Surface_valide_ha": 1733.833126981002,
+      "Terre_inchangee_ha": 847.1289262621718
+    },
+    {
+      "Accretion_ha": 0.5403868705034256,
+      "Accretion_ha_an": 0.0675483588129282,
+      "Bilan_net_ha": -18.553190492093563,
+      "Capteur": "Landsat",
+      "Duree_ans": 8.0,
+      "Eau_inchangee_ha": 837.9578048702263,
+      "Erosion_ha": 19.09357736259699,
+      "Erosion_ha_an": 2.3866971703246236,
+      "Periode": "2018-2026",
+      "Resolution_m": 30.0,
+      "Secteur": "Moulouya",
+      "Statut": "LIMITES_INDICATIVES_A_AJUSTER",
+      "Surface_valide_ha": 1684.1369216064911,
+      "Terre_inchangee_ha": 826.5451525031644
+    },
+    {
+      "Accretion_ha": 10.89763531088829,
+      "Accretion_ha_an": 1.3622044138610363,
+      "Bilan_net_ha": 9.456630632281303,
+      "Capteur": "Landsat",
+      "Duree_ans": 8.0,
+      "Eau_inchangee_ha": 713.207117236508,
+      "Erosion_ha": 1.441004678606987,
+      "Erosion_ha_an": 0.18012558482587337,
+      "Periode": "2018-2026",
+      "Resolution_m": 30.0,
+      "Secteur": "Marina Saidia",
+      "Statut": "LIMITES_INDICATIVES_A_AJUSTER",
+      "Surface_valide_ha": 1604.401868209769,
+      "Terre_inchangee_ha": 878.8561109837657
+    },
+    {
+      "Accretion_ha": 1.17078897356987,
+      "Accretion_ha_an": 0.14634862169623375,
+      "Bilan_net_ha": -1.621113397181034,
+      "Capteur": "Landsat",
+      "Duree_ans": 8.0,
+      "Eau_inchangee_ha": 781.2531755036881,
+      "Erosion_ha": 2.791902370750904,
+      "Erosion_ha_an": 0.348987796343863,
+      "Periode": "2018-2026",
+      "Resolution_m": 30.0,
+      "Secteur": "Plage Saidia",
+      "Statut": "LIMITES_INDICATIVES_A_AJUSTER",
+      "Surface_valide_ha": 1865.5391991416627,
+      "Terre_inchangee_ha": 1080.3233322936537
+    },
+    {
+      "Accretion_ha": 20.16411616872339,
+      "Accretion_ha_an": 0.7755429295662842,
+      "Bilan_net_ha": 19.80385275404243,
+      "Capteur": "Landsat",
+      "Duree_ans": 26.0,
+      "Eau_inchangee_ha": 896.9449144644196,
+      "Erosion_ha": 0.3602634146809578,
+      "Erosion_ha_an": 0.013856285180036839,
+      "Periode": "2000-2026",
+      "Resolution_m": 30.0,
+      "Secteur": "Ras El Ma",
+      "Statut": "LIMITES_INDICATIVES_A_AJUSTER",
+      "Surface_valide_ha": 1745.1546291452423,
+      "Terre_inchangee_ha": 827.6853350974181
+    },
+    {
+      "Accretion_ha": 5.5479570875565205,
+      "Accretion_ha_an": 0.21338296490602002,
+      "Bilan_net_ha": -11.670892128114607,
+      "Capteur": "Landsat",
+      "Duree_ans": 26.0,
+      "Eau_inchangee_ha": 856.5918832044397,
+      "Erosion_ha": 17.218849215671128,
+      "Erosion_ha_an": 0.6622634313719664,
+      "Periode": "2000-2026",
+      "Resolution_m": 30.0,
+      "Secteur": "Moulouya",
+      "Statut": "LIMITES_INDICATIVES_A_AJUSTER",
+      "Surface_valide_ha": 1700.1757576229531,
+      "Terre_inchangee_ha": 820.8170681152858
+    },
+    {
+      "Accretion_ha": 36.11524411290884,
+      "Accretion_ha_an": 1.3890478504964938,
+      "Bilan_net_ha": 30.261154651641846,
+      "Capteur": "Landsat",
+      "Duree_ans": 26.0,
+      "Eau_inchangee_ha": 712.3064850711356,
+      "Erosion_ha": 5.8540894612669945,
+      "Erosion_ha_an": 0.22515728697180748,
+      "Periode": "2000-2026",
+      "Resolution_m": 30.0,
+      "Secteur": "Marina Saidia",
+      "Statut": "LIMITES_INDICATIVES_A_AJUSTER",
+      "Surface_valide_ha": 1610.9764569854037,
+      "Terre_inchangee_ha": 856.7006383400923
+    },
+    {
+      "Accretion_ha": 11.471668178456671,
+      "Accretion_ha_an": 0.4412180068637181,
+      "Bilan_net_ha": 11.471668178456671,
+      "Capteur": "Landsat",
+      "Duree_ans": 26.0,
+      "Eau_inchangee_ha": 784.2252000860145,
+      "Erosion_ha": 0.0,
+      "Erosion_ha_an": 0.0,
+      "Periode": "2000-2026",
+      "Resolution_m": 30.0,
+      "Secteur": "Plage Saidia",
+      "Statut": "LIMITES_INDICATIVES_A_AJUSTER",
+      "Surface_valide_ha": 1865.5829996473954,
+      "Terre_inchangee_ha": 1069.8861313829243
+    }
+  ],
+  "validation": [
+    {
+      "Accuracy_pct": 100,
+      "Annee": 2000,
+      "Kappa": 1,
+      "Matrice": [
+        [
+          50,
+          0
+        ],
+        [
+          0,
+          50
+        ]
+      ],
+      "N_eau": 50,
+      "N_terre": 50,
+      "Source": "JRC_GSW_MonthlyHistory",
+      "Statut": "ACCORD_REFERENCE_SPATIALE_A_CONTROLER"
+    },
+    {
+      "Accuracy_pct": 99,
+      "Annee": 2010,
+      "Kappa": 0.98,
+      "Matrice": [
+        [
+          49,
+          1
+        ],
+        [
+          0,
+          50
+        ]
+      ],
+      "N_eau": 50,
+      "N_terre": 50,
+      "Source": "JRC_GSW_MonthlyHistory",
+      "Statut": "ACCORD_REFERENCE_SPATIALE_A_CONTROLER"
+    },
+    {
+      "Accuracy_pct": 100,
+      "Annee": 2018,
+      "Kappa": 1,
+      "Matrice": [
+        [
+          49,
+          0
+        ],
+        [
+          0,
+          50
+        ]
+      ],
+      "N_eau": 49,
+      "N_terre": 50,
+      "Source": "Dynamic_World_plus_S2_SCL",
+      "Statut": "ACCORD_REFERENCE_SPATIALE_A_CONTROLER"
+    },
+    {
+      "Accuracy_pct": 100,
+      "Annee": 2026,
+      "Kappa": 1,
+      "Matrice": [
+        [
+          50,
+          0
+        ],
+        [
+          0,
+          50
+        ]
+      ],
+      "N_eau": 50,
+      "N_terre": 50,
+      "Source": "Dynamic_World_plus_S2_SCL",
+      "Statut": "ACCORD_REFERENCE_SPATIALE_A_CONTROLER"
+    }
+  ],
+  "internal": [
+    {
+      "Accuracy": 100,
+      "Annee": 2000,
+      "Kappa": 1,
+      "Pixels_validation": 1315
+    },
+    {
+      "Accuracy": 100,
+      "Annee": 2010,
+      "Kappa": 1,
+      "Pixels_validation": 1853
+    },
+    {
+      "Accuracy": 99.81751824817519,
+      "Annee": 2018,
+      "Kappa": 0.9941726924712889,
+      "Pixels_validation": 548
+    },
+    {
+      "Accuracy": 100,
+      "Annee": 2026,
+      "Kappa": 1,
+      "Pixels_validation": 646
+    }
+  ],
+  "bounds": [
+    -2.45,
+    35.05,
+    -2.205,
+    35.18
+  ]
+}

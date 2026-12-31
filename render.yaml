@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: coast-ia
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: EE_PROJECT
+        value: project-id-508217
+      - key: COAST_ONLINE
+        value: "1"
+      - key: COAST_ACCESS_CODE
+        sync: false
+      - key: GOOGLE_APPLICATION_CREDENTIALS
+        value: /etc/secrets/gee-service-account.json
