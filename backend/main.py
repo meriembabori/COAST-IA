@@ -7,7 +7,7 @@ from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
-from . import engine, rasters, assistant_ai, sentinel, online
+from . import engine, rasters, assistant_ai, sentinel, online, sharedstore
 from .results import dataset,hotspots
 from .roi import validate_roi
 app=FastAPI(title='COAST-IA',version='4.0',docs_url=None,redoc_url=None,openapi_url=None)
@@ -22,6 +22,8 @@ class Request(BaseModel):
 
 @app.get('/api/status')
 def status():
+    if sharedstore.ENABLED and not sharedstore.ready():
+        return {'ready':False,'message':'Stockage Redis non configuré. Contacter le responsable COAST-IA.','hosted':True}
     value=engine.status()
     if online.ONLINE:
         return {'ready':value['ready'],'message': 'Moteur Earth Engine connecté.' if value['ready'] else 'Moteur GEE momentanément indisponible : contacter le responsable COAST-IA.', 'hosted':True}
@@ -36,6 +38,19 @@ def start(req:Request):
     except ValueError as e:raise HTTPException(422,str(e))
     s=status()
     if not s['ready']: raise HTTPException(503,s['message'])
+    if sharedstore.ENABLED:
+        token=sharedstore.acquire()
+        if not token:raise HTTPException(429,'Un calcul est déjà en cours.')
+        ident=uuid.uuid4().hex
+        try:
+            result=engine.run(req.period,req.method,roi=req.roi);result['job_id']=ident
+            sharedstore.save('landsat:'+ident,dict(status='done',result=result,message='Calcul terminé.'))
+            return {'id':ident}
+        except Exception as e:
+            raise HTTPException(503,'Calcul GEE non terminé : '+str(e)[:350])
+        finally:
+            try:sharedstore.release(token)
+            except Exception:pass
     with lock:
         if any(j['status'] in ('queued','running') for j in list(jobs.values())+list(s2jobs.values())): raise HTTPException(429,'Un calcul est déjà en cours.')
         for key,j in list(jobs.items()):
@@ -52,6 +67,10 @@ def start(req:Request):
 
 @app.get('/api/jobs/{ident}')
 def job(ident:str):
+    if sharedstore.ENABLED:
+        j=sharedstore.load('landsat:'+ident)
+        if not j:raise HTTPException(404,'Calcul expiré.')
+        return j
     if ident not in jobs: raise HTTPException(404,'Calcul introuvable.')
     return jobs[ident]
 @app.get('/api/layers/{year}/{index}')
@@ -70,7 +89,7 @@ def raster_tile(ident:str,z:int,x:int,y:int):
 
 def get_live(job_id):
     if job_id is None:return None
-    j=jobs.get(job_id)
+    j=sharedstore.load('landsat:'+job_id) if sharedstore.ENABLED else jobs.get(job_id)
     if not j or j.get('status')!='done':raise HTTPException(404,'Le calcul a expiré. Le relancer ou choisir les archives.')
     return j['result']
 
@@ -116,6 +135,19 @@ class SentinelRequest(BaseModel):
 def start_sentinel(req:SentinelRequest):
     connection=status()
     if not connection['ready']:raise HTTPException(503,connection['message'])
+    if sharedstore.ENABLED:
+        token=sharedstore.acquire()
+        if not token:raise HTTPException(429,'Un calcul est déjà en cours.')
+        ident=uuid.uuid4().hex
+        try:
+            result,bundle=sentinel.run(req.method)
+            sharedstore.save('sentinel:'+ident,dict(status='done',result=result,message='Analyse Sentinel-2 terminée.'))
+            return {'id':ident}
+        except Exception as e:
+            raise HTTPException(503,'Calcul GEE non terminé : '+str(e)[:350])
+        finally:
+            try:sharedstore.release(token)
+            except Exception:pass
     with lock:
         if any(j['status'] in ('queued','running') for j in list(jobs.values())+list(s2jobs.values())):
             raise HTTPException(429,'Un calcul est déjà en cours.')
@@ -134,10 +166,19 @@ def start_sentinel(req:SentinelRequest):
 
 @app.get('/api/sentinel/jobs/{ident}')
 def sentinel_status(ident:str):
+    if sharedstore.ENABLED:
+        j=sharedstore.load('sentinel:'+ident)
+        if not j:raise HTTPException(404,'Calcul Sentinel-2 expiré.')
+        return j
     if ident not in s2jobs:raise HTTPException(404,'Calcul Sentinel-2 introuvable.')
     return {k:v for k,v in s2jobs[ident].items() if k!='bundle'}
 
 def sentinel_done(ident):
+    if sharedstore.ENABLED:
+        j=sharedstore.load('sentinel:'+ident)
+        if not j:raise HTTPException(404,'Calcul Sentinel-2 expiré.')
+        j['bundle']=sentinel.reconstruct(j['result']['method'])
+        return j
     j=s2jobs.get(ident)
     if not j or j['status']!='done':raise HTTPException(404,'Calcul Sentinel-2 indisponible : relancer le calcul.')
     return j

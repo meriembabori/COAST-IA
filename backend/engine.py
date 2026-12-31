@@ -21,7 +21,12 @@ def init():
     if not project: raise RuntimeError('Définir EE_PROJECT avec votre projet Google Cloud Earth Engine.')
     if os.getenv('COAST_ONLINE')=='1':
         import google.auth
-        credentials,_=google.auth.default(scopes=['https://www.googleapis.com/auth/cloud-platform','https://www.googleapis.com/auth/earthengine'])
+        scopes=['https://www.googleapis.com/auth/cloud-platform','https://www.googleapis.com/auth/earthengine']
+        if os.getenv('GEE_SERVICE_ACCOUNT_JSON'):
+            from google.oauth2 import service_account
+            credentials=service_account.Credentials.from_service_account_info(json.loads(os.environ['GEE_SERVICE_ACCOUNT_JSON']),scopes=scopes)
+        else:
+            credentials,_=google.auth.default(scopes=scopes)
         ee.Initialize(credentials=credentials,project=project)
     else:
         ee.Initialize(project=project)

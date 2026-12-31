@@ -1,5 +1,6 @@
 """Couches raster de visualisation Earth Engine. Les tuiles passent par Python."""
 from .engine import init, YEARS
+from . import sharedstore
 from threading import Lock
 from time import monotonic
 from secrets import token_urlsafe
@@ -45,6 +46,15 @@ def raster(year,index):
 
 def create_layer(year,index):
     key=(year,index)
+    if sharedstore.ENABLED:
+        cached=sharedstore.load(f'layerkey:{year}:{index}')
+        if cached:
+            return {'id':cached['id'],'year':year,'index':index,'images':cached['count'],**LAYERS[index]}
+        mapid,count=raster(year,index)
+        ident=token_urlsafe(12)
+        sharedstore.save('tile:'+ident,{'mapid':mapid['mapid'],'url':mapid['tile_fetcher'].url_format},1800)
+        sharedstore.save(f'layerkey:{year}:{index}',{'id':ident,'count':count},1700)
+        return {'id':ident,'year':year,'index':index,'images':count,**LAYERS[index]}
     with _lock:
         for ident,(k,ts,_,_) in list(_maps.items()):
             if monotonic()-ts>_ttl:_maps.pop(ident,None)
@@ -59,6 +69,23 @@ def create_layer(year,index):
 
 def tile(ident,z,x,y):
     if not 0<=z<=18 or not 0<=x<2**z or not 0<=y<2**z:raise ValueError('Tuile invalide.')
+    if sharedstore.ENABLED:
+        item=sharedstore.load('tile:'+ident)
+        if not item:raise KeyError('Couche expirée.')
+        import google.auth
+        from google.auth.transport.requests import AuthorizedSession
+        import os,json
+        from google.oauth2 import service_account
+        scopes=['https://www.googleapis.com/auth/cloud-platform','https://www.googleapis.com/auth/earthengine']
+        if os.getenv('GEE_SERVICE_ACCOUNT_JSON'):
+            credentials=service_account.Credentials.from_service_account_info(json.loads(os.environ['GEE_SERVICE_ACCOUNT_JSON']),scopes=scopes)
+        else:credentials,_=google.auth.default(scopes=scopes)
+        url=item['url'].format(x=x,y=y,z=z)
+        if not url.startswith('https://earthengine.googleapis.com/'):raise ValueError('URL de tuile invalide.')
+        with AuthorizedSession(credentials) as session:
+            response=session.get(url,timeout=30)
+            response.raise_for_status()
+            return response.content
     with _lock:
         value=_maps.get(ident)
         if not value or monotonic()-value[1]>_ttl:raise KeyError('Couche expirée, rechargez-la.')

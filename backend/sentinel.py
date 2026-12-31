@@ -13,8 +13,7 @@ DATASET='COPERNICUS/S2_SR_HARMONIZED'
 COLORS=['#8abbd2','#e9e5d3','#d76535','#008b72']
 METHODS={'NDWI':10,'MNDWI':20}
 KEYS=('water_stable_ha','land_stable_ha','land_to_water_ha','water_to_land_ha')
-def run(method,progress=lambda m:None):
-    if method not in METHODS:raise ValueError('Méthode Sentinel-2 invalide.')
+def _prepare(method,progress=lambda m:None,verify=True):
     ee=init();scale=METHODS[method];projection=ee.Projection('EPSG:32630').atScale(scale)
     zone=ee.Geometry.Rectangle(list(BOUNDS))
     line=ee.Geometry.LineString([[-2.435,35.143],[-2.347,35.124],[-2.292,35.109],[-2.218,35.081]],None,False)
@@ -27,8 +26,9 @@ def run(method,progress=lambda m:None):
     for y in YEARS:
         progress(f'Sentinel-2 : composite juin–août {y}…')
         collection=ee.ImageCollection(DATASET).filterBounds(zone).filterDate(f'{y}-06-01',f'{y}-09-01').filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE',40)).map(prepare)
-        counts[str(y)]=int(collection.size().getInfo())
-        if not counts[str(y)]:raise RuntimeError(f'Aucune scène Sentinel-2 pour {y}.')
+        if verify:
+            counts[str(y)]=int(collection.size().getInfo())
+            if not counts[str(y)]:raise RuntimeError(f'Aucune scène Sentinel-2 pour {y}.')
         # La grille 20 m de MNDWI ne prétend pas améliorer la résolution SWIR.
         im=collection.median().setDefaultProjection(projection).clip(zone)
         a=im.select('B3');b=im.select('B8' if method=='NDWI' else 'B11')
@@ -39,6 +39,17 @@ def run(method,progress=lambda m:None):
     common=classified[YEARS[0]].mask()
     for y in YEARS[1:]:common=common.And(classified[y].mask())
     common=common.selfMask().clip(corridor)
+    return ee,scale,zone,corridor,composites,classified,counts,common
+
+def reconstruct(method):
+    ee,scale,zone,corridor,composites,classified,_,common=_prepare(method,verify=False)
+    return {'ee':ee,'zone':ee.Geometry.Rectangle(list(BOUNDS),None,False),'composites':composites,
+            'annual_classes':{y:classified[y].clip(corridor) for y in YEARS},
+            'annual_previews':{},'thumbnails':{},'lock':Lock()}
+
+def run(method,progress=lambda m:None):
+    if method not in METHODS:raise ValueError('Méthode Sentinel-2 invalide.')
+    ee,scale,zone,corridor,composites,classified,counts,common=_prepare(method,progress,True)
     area=ee.Image.pixelArea().divide(10000)
     def sum_area(mask):
         return area.updateMask(mask).rename('ha')
