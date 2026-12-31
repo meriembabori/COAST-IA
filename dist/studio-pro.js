@@ -106,8 +106,8 @@
       btn.append(make('i','',icon),make('span','',label));btn.onclick=()=>{if(document.getElementById(id)&&typeof tab==='function')tab(id);else document.querySelector('header [data-tab="'+id+'"]')?.click()};nav.append(btn);
    }
    rail.append(nav);
-   const adminSide=make('button','studio-navitem','');adminSide.type='button';adminSide.append(make('i','','⚙'),make('span','','Administration'));adminSide.hidden=true;adminSide.onclick=openAdmin;rail.append(adminSide);
-   const registerSide=make('button','studio-navitem studio-register');registerSide.type='button';registerSide.hidden=true;registerSide.append(make('i','','＋'),make('span','','Créer un compte'));registerSide.onclick=()=>openAuth('register');rail.append(registerSide);
+   const adminSide=make('button','studio-navitem','');adminSide.type='button';adminSide.append(make('i','','⚙'),make('span','','Administration'));adminSide.hidden=true;adminSide.onclick=openAdmin;nav.append(adminSide);
+   const registerSide=make('button','studio-navitem studio-register');registerSide.type='button';registerSide.hidden=true;registerSide.append(make('i','','＋'),make('span','','Créer un compte'));registerSide.onclick=()=>openAuth('register');nav.append(registerSide);
    const foot=make('div','studio-rail-footer');foot.innerHTML='<strong>Observatoire du littoral</strong>Maroc · Saïdia / Moulouya<br>Science géospatiale &amp; IA';rail.append(foot);
    document.body.prepend(rail);
    const adminBtn=make('button','studio-admin-trigger');adminBtn.type='button';adminBtn.title='Mon compte';adminBtn.append(make('span','studio-avatar','•'),make('span','studio-profile-label','Mon compte'));adminBtn.onclick=()=>currentUser?el('studioProfile').showModal():openAuth('login');header.append(adminBtn);
@@ -123,6 +123,18 @@
    const updateNav=()=>{const active=document.body.dataset.activeTab;for(const b of nav.querySelectorAll('button')){const same=b.dataset.studioTab===active;b.classList.toggle('on',same);b.setAttribute('aria-current',same?'page':'false')}};
    new MutationObserver(updateNav).observe(document.body,{attributes:true,attributeFilter:['data-active-tab']}); updateNav();
    const details=el('indexSelect')?.closest('details');if(details)details.open=true;
+   // Scroll only the parameter list on desktop. Keep calculation available without scrolling the page.
+   const controls=document.querySelector('#dashboard .controls');
+   if(controls){
+      const scroll=make('div','studio-control-scroll');scroll.setAttribute('aria-label','Paramètres et couches de carte');scroll.setAttribute('tabindex','0');
+      const footer=make('div','studio-control-footer');
+      for(const child of Array.from(controls.children)){
+        if(child.tagName==='H2')continue;
+        if(child.id==='liveRun'||child.id==='runHint')footer.append(child);
+        else scroll.append(child);
+      }
+      controls.append(scroll,footer);
+   }
    const lower=document.querySelector('#dashboard .lower'),table=document.querySelector('#dashboard .tablePanel');
    if(lower&&table)lower.append(table);
    const sector=el('sectorChart');
