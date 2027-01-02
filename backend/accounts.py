@@ -10,7 +10,7 @@ router = APIRouter(prefix="/api")
 COOKIE = "coast_session"
 SESSION_TTL = 12 * 3600
 PREFIX = "coastia:accounts:v1:"
-ROLES = ("user", "sig", "expert", "admin")
+ROLES = ("user", "sig", "admin")
 ITERATIONS = 600_000
 EMAIL = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 
@@ -162,7 +162,7 @@ class Login(BaseModel):
 class Register(Login):
     name: str=Field(min_length=2,max_length=80)
 class UpdateUser(BaseModel):
-    role: Literal["user","sig","expert","admin"]
+    role: Literal["user","sig","admin"]
     active: bool
 class PasswordChange(BaseModel):
     current_password: str=Field(max_length=128)

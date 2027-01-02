@@ -10,13 +10,12 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from . import engine, rasters, assistant_ai, sentinel, online, sharedstore
 from .results import dataset,hotspots
-from . import admin, accounts, global_api
+from . import admin, accounts
 from .roi import validate_roi
 app=FastAPI(title='COAST-IA',version='4.0',docs_url=None,redoc_url=None,openapi_url=None)
 online.install(app)
 app.include_router(accounts.router)
 app.include_router(admin.router)
-app.include_router(global_api.router)
 jobs={}; s2jobs={}; lock=threading.Lock(); pool=ThreadPoolExecutor(max_workers=1)
 class Request(BaseModel):
     period: Literal['2000-2010','2010-2018','2018-2026','2000-2026']
@@ -35,7 +34,7 @@ def engine_status():
 def status(http:HTTPRequest):
     actor=getattr(http.state,'user',None)
     if not actor:return {'ready':False,'message':'Connectez-vous ou créez un compte pour effectuer de nouveaux calculs.', 'hosted':True}
-    if 'compute' not in global_api.rights(actor):return {'ready':False,'message':'Calcul cloud réservé aux SIGistes et administrateurs. Archives disponibles.', 'hosted':True}
+    if actor['role']=='user':return {'ready':False,'message':'Calcul cloud réservé aux SIGistes et administrateurs. Archives disponibles.', 'hosted':True}
     return engine_status()
 
 @app.get('/api/health')
