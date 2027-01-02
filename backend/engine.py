@@ -36,7 +36,7 @@ def init():
 
 def status():
     try:
-        init()
+        init().Number(1).getInfo()
         return {'ready': True,'message':'Earth Engine authentifié.'}
     except Exception as exc:
         return {'ready':False,'message':str(exc)[:300]}

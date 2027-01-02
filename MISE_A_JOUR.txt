@@ -1,0 +1,13 @@
+COAST-IA — PREMIÈRE VERSION PUBLIQUE
+Correctif destiné à la première version hébergée FastAPI (Correction Vercel FastAPI). Ne pas appliquer sur Global 3D.
+Les trois changements demandés : suppression de l'authentification HTTP Basic, retrait du bandeau "MAQUETTE INTERACTIVE · MODE HYBRIDE", fenêtre de connexion simplifiée avec un paragraphe et le bouton Tester la connexion.
+Les archives, les modules d'origine (Sentinel-2, indices, solutions, assistant, validation, transects), la méthode scientifique et le design clair/sombre sont conservés. Les éventuelles erreurs d'autorisation ou de quota GEE doivent être vérifiées en ligne.
+Copier les dossiers backend, dist et tests de cette archive dans le dossier initial, puis accepter le remplacement. Remplacer README_VERCEL.md également.
+Ne modifier ni la base Redis, ni les identifiants Google Cloud, ni les variables GEE. COAST_ACCESS_CODE n'est plus requis ; son ancienne valeur peut rester sans effet. Conserver COAST_ONLINE=1, COAST_VERCEL=1 et les variables Redis.
+Dans PowerShell du dossier du projet :
+git add backend/online.py backend/main.py backend/engine.py dist/index.html dist/COAST_IA_Maquette_Indices.html dist/interface_modulaire.html dist/app.js tests/test_online.py README_VERCEL.md
+git commit -m "COAST-IA public et connexion simplifiee"
+git push origin main
+Vérifier sur Vercel que le nouveau commit est Ready. Si le site est en état Rollback, promouvoir le déploiement vérifié dans Production depuis Overview > Manage.
+Partager le domaine de production permanent et vérifier en navigation privée. Standard Protection dans Vercel permet l'accès public au domaine de production.
+Les opérations cloud restent publiques, plafonnées par catégories et protégées par un verrou Redis pour les calculs majeurs. Les identifiants de service restent uniquement côté serveur. Ces limites ne garantissent pas l'absence de consommation de quotas ou de frais de services externes (notamment l'agent IA, s'il est actif).

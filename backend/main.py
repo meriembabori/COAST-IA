@@ -14,6 +14,16 @@ app=FastAPI(title='COAST-IA',version='4.0',docs_url=None,redoc_url=None,openapi_
 online.install(app)
 origins=[a.strip() for a in os.getenv('COAST_ALLOWED_ORIGINS','').split(',') if a.strip()]
 if origins and not online.ONLINE: app.add_middleware(CORSMiddleware,allow_origins=origins,allow_methods=['GET','POST'],allow_headers=['Content-Type'])
+
+def cloud_error(exc):
+    if not online.ONLINE:return str(exc)[:300]
+    msg=str(exc).lower()
+    if 'earthengine.maps.create' in msg:return 'Permission de création de cartes Earth Engine manquante.'
+    if 'earthengine.computations.create' in msg:return 'Permission de calcul Earth Engine manquante.'
+    if 'memory limit' in msg or 'too many pixels' in msg:return 'Limite de mémoire GEE atteinte : réduisez la zone ou réessayez.'
+    if 'quota' in msg or '429' in msg:return 'Quota du service atteint. Réessayez plus tard.'
+    return 'Service cloud momentanément indisponible. Contacter le responsable COAST-IA.'
+
 jobs={}; s2jobs={}; lock=threading.Lock(); pool=ThreadPoolExecutor(max_workers=1)
 class Request(BaseModel):
     period: Literal['2000-2010','2010-2018','2018-2026','2000-2026']
@@ -47,7 +57,7 @@ def start(req:Request):
             sharedstore.save('landsat:'+ident,dict(status='done',result=result,message='Calcul terminé.'))
             return {'id':ident}
         except Exception as e:
-            raise HTTPException(503,'Calcul GEE non terminé : '+str(e)[:350])
+            raise HTTPException(503,'Calcul GEE non terminé : '+cloud_error(e))
         finally:
             try:sharedstore.release(token)
             except Exception:pass
@@ -62,7 +72,7 @@ def start(req:Request):
             result=engine.run(req.period,req.method,lambda message:jobs[ident].update(message=message),roi=req.roi)
             result['job_id']=ident
             jobs[ident].update(status='done',result=result,message='Calcul terminé.')
-        except Exception as e: jobs[ident].update(status='error',message=str(e)[:500])
+        except Exception as e: jobs[ident].update(status='error',message=cloud_error(e))
     pool.submit(work);return {'id':ident}
 
 @app.get('/api/jobs/{ident}')
@@ -79,13 +89,13 @@ def layer(year:int,index:str):
     if index not in rasters.LAYERS:raise HTTPException(422,'Indice inconnu : RGB, NDVI, NDWI ou MNDWI.')
     try:return rasters.create_layer(year,index)
     except ValueError as e:raise HTTPException(422,str(e)[:350])
-    except Exception as e:raise HTTPException(503,f'{index} {year} : {str(e)[:300]}')
+    except Exception as e:raise HTTPException(503,f'{index} {year} : {cloud_error(e)}')
 
 @app.get('/api/tiles/{ident}/{z}/{x}/{y}.png')
 def raster_tile(ident:str,z:int,x:int,y:int):
     try:return Response(rasters.tile(ident,z,x,y),media_type='image/png',headers={'Cache-Control':'private, max-age=600'})
     except KeyError:raise HTTPException(404,'Couche expirée : recharger.')
-    except Exception as e:raise HTTPException(502,str(e)[:200])
+    except Exception as e:raise HTTPException(502,cloud_error(e))
 
 def get_live(job_id):
     if job_id is None:return None
@@ -144,7 +154,7 @@ def start_sentinel(req:SentinelRequest):
             sharedstore.save('sentinel:'+ident,dict(status='done',result=result,message='Analyse Sentinel-2 terminée.'))
             return {'id':ident}
         except Exception as e:
-            raise HTTPException(503,'Calcul GEE non terminé : '+str(e)[:350])
+            raise HTTPException(503,'Calcul GEE non terminé : '+cloud_error(e))
         finally:
             try:sharedstore.release(token)
             except Exception:pass
@@ -160,7 +170,7 @@ def start_sentinel(req:SentinelRequest):
             s2jobs[ident].update(status='running')
             result,bundle=sentinel.run(req.method,lambda message:s2jobs[ident].update(message=message))
             s2jobs[ident].update(status='done',result=result,bundle=bundle,message='Analyse Sentinel-2 terminée.')
-        except Exception as e:s2jobs[ident].update(status='error',message=str(e)[:500])
+        except Exception as e:s2jobs[ident].update(status='error',message=cloud_error(e))
     pool.submit(work)
     return {'id':ident}
 
@@ -188,7 +198,7 @@ def sentinel_image(ident:str,kind:Literal['rgb','transition'],key:str):
     j=sentinel_done(ident)
     try:return Response(sentinel.thumbnail(j['bundle'],kind,key),media_type='image/png',headers={'Cache-Control':'private, max-age=300'})
     except ValueError as e:raise HTTPException(422,str(e))
-    except Exception as e:raise HTTPException(503,str(e)[:300])
+    except Exception as e:raise HTTPException(503,cloud_error(e))
 
 @app.get('/api/sentinel/jobs/{ident}/map/{period}.{fmt}')
 def sentinel_export_map(ident:str,period:str,fmt:Literal['png','pdf']):
@@ -198,7 +208,7 @@ def sentinel_export_map(ident:str,period:str,fmt:Literal['png','pdf']):
         data=sentinel_map(j['result'],period,sentinel.thumbnail(j['bundle'],'transition',period),fmt)
         return Response(data,media_type='image/png' if fmt=='png' else 'application/pdf',headers={'Content-Disposition':f'attachment; filename="COAST-IA_Sentinel2_{period}.{fmt}"'})
     except ValueError as e:raise HTTPException(422,str(e))
-    except Exception as e:raise HTTPException(503,str(e)[:300])
+    except Exception as e:raise HTTPException(503,cloud_error(e))
 
 @app.get('/api/map/{period}.{fmt}')
 def export_map(period:str,fmt:Literal['png','pdf'],job_id:str|None=None):
@@ -208,6 +218,6 @@ def export_map(period:str,fmt:Literal['png','pdf'],job_id:str|None=None):
         content=landsat_map(period,live,fmt)
         return Response(content,media_type='image/png' if fmt=='png' else 'application/pdf',headers={'Content-Disposition':f'attachment; filename="COAST-IA_Landsat_{period}.{fmt}"'})
     except ValueError as e:raise HTTPException(422,str(e))
-    except Exception as e:raise HTTPException(503,str(e)[:300])
+    except Exception as e:raise HTTPException(503,cloud_error(e))
 
 app.mount('/',StaticFiles(directory=Path(__file__).resolve().parents[1]/'dist',html=True),name='web')
